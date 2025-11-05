@@ -1,0 +1,127 @@
+import { useState } from "react";
+
+const QUESTIONS = [
+  {
+    q: "What is the primary purpose of Fogo Sessions?",
+    options: [
+      "To allow token creation without fees",
+      "To enable users to interact with apps on the chain without paying gas or signing each transaction",
+      "To enable cross-chain transfers between Fogo and Ethereum",
+      "To provide wallet backup and recovery services",
+    ],
+    answer: 1,
+  },
+  {
+    q: "What kind of tokens do Fogo Sessions support?",
+    options: [
+      "Native FOGO only",
+      "ERC-20 tokens",
+      "SPL tokens (on Fogo)",
+      "NFTs only",
+    ],
+    answer: 2,
+  },
+  {
+    q: "Which is NOT a user protection mechanism in Fogo Sessions?",
+    options: [
+      "Domain field validation",
+      "Session expiry and renewal",
+      "Unlimited token access by default",
+      "Scoped permission limits",
+    ],
+    answer: 2,
+  },
+  {
+    q: "Fogo Sessions are described as:",
+    options: [
+      "Gasless. Wallet-Agnostic. Built for Traders.",
+      "Only for institutions",
+      "Limited to NFTs",
+      "Manual signing each time",
+    ],
+    answer: 0,
+  },
+  {
+    q: "What does wallet-agnostic mean?",
+    options: [
+      "Only one wallet supported",
+      "Works with any SVM wallet",
+      "Wallets are deprecated",
+      "Only hardware wallets supported",
+    ],
+    answer: 1,
+  },
+  {
+    q: "Which blockchain design does Fogo build on?",
+    options: [
+      "EVM",
+      "Custom VM",
+      "Solana’s SVM architecture",
+      "Bitcoin UTXO model",
+    ],
+    answer: 2,
+  },
+  {
+    q: "What props must <FogoSessionProvider /> include?",
+    options: [
+      "sponsor public key",
+      "paymasterUrl",
+      "endpoint (RPC URL)",
+      "All of the above",
+    ],
+    answer: 3,
+  },
+  {
+    q: "Fogo Testnet block time is around:",
+    options: ["1s", "40ms", "500ms", "5s"],
+    answer: 1,
+  },
+  {
+    q: "Key benefit of Fogo Sessions?",
+    options: [
+      "Manual signing required",
+      "Apps can cover gas fees",
+      "High gas, more rewards",
+      "Only token transfers supported",
+    ],
+    answer: 1,
+  },
+  {
+    q: "React hook for accessing session state?",
+    options: ["useWallet()", "useSession()", "useFogo()", "useGasless()"],
+    answer: 1,
+  },
+];
+
+export default function App() {
+  const [i, setI] = useState(0);
+  const [selected, setSelected] = useState(null);
+  const [score, setScore] = useState(0);
+  const [finished, setFinished] = useState(false);
+
+  const q = QUESTIONS[i];
+
+  const next = () => {
+    if (selected === q.answer) setScore(score + 1);
+    if (i + 1 < QUESTIONS.length) {
+      setI(i + 1);
+      setSelected(null);
+    } else setFinished(true);
+  };
+
+  const restart = () => {
+    setI(0);
+    setScore(0);
+    setSelected(null);
+    setFinished(false);
+  };
+
+  if (finished)
+    return (
+      <div className="min-h-screen flex flex-col justify-center items-center bg-gray-100 text-center">
+        <h1 className="text-2xl font-bold mb-2">🎉 Quiz Completed!</h1>
+        <p className="text-lg mb-4">
+          Your Score: {score} / {QUESTIONS.length}
+        </p>
+        <button
+          
